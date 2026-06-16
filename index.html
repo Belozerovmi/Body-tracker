@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <link rel="img" href="favicon.ico" type="image/x-icon" />
+    <title>Трекер параметров тела</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- Хэдр для мобильной навигации -->
+      <nav class="mobile-nav">
+        <button class="nav-btn" onclick="switchTab('dashboard')">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"
+            />
+          </svg>
+          <span>Главная</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('goals')">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Цели</span>
+        </button>
+        <button class="nav-btn" onclick="switchTab('history')">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            <path d="M12 8v4l3 3" />
+          </svg>
+          <span>История</span>
+        </button>
+      </nav>
+
+      <main>
+        <!-- Вкладка: Главная -->
+        <div id="tab-dashboard" class="tab-content">
+          <header class="page-header">
+            <h1>Трекер тела</h1>
+            <!-- <button id="resetBtn" class="btn-outline">Сброс</button> -->
+          </header>
+
+          <!-- Блок ввода данных -->
+          <section class="card input-card">
+            <h2>Добавить замер</h2>
+            <form id="measureForm" class="measure-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="dateInput">Дата</label>
+                  <input type="date" id="dateInput" required />
+                </div>
+                <div class="form-group">
+                  <label for="weightInput">Вес (кг) *</label>
+                  <input
+                    type="number"
+                    id="weightInput"
+                    step="0.1"
+                    min="20"
+                    max="300"
+                    placeholder="70.5"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="form-row grid-4">
+                <div class="form-group">
+                  <label for="armInput">Рука (см)</label>
+                  <input
+                    type="number"
+                    id="armInput"
+                    step="0.1"
+                    min="10"
+                    max="80"
+                    placeholder="32"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="chestInput">Грудь (см)</label>
+                  <input
+                    type="number"
+                    id="chestInput"
+                    step="0.1"
+                    min="50"
+                    max="150"
+                    placeholder="96"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="waistInput">Талия (см)</label>
+                  <input
+                    type="number"
+                    id="waistInput"
+                    step="0.1"
+                    min="40"
+                    max="150"
+                    placeholder="78"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="bellyInput">Живот (см)</label>
+                  <input
+                    type="number"
+                    id="bellyInput"
+                    step="0.1"
+                    min="40"
+                    max="150"
+                    placeholder="85"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="hipsInput">Бёдра (см)</label>
+                  <input
+                    type="number"
+                    id="hipsInput"
+                    step="0.1"
+                    min="50"
+                    max="160"
+                    placeholder="104"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="thighInput">Ляжка (см)</label>
+                  <input
+                    type="number"
+                    id="thighInput"
+                    step="0.1"
+                    min="30"
+                    max="100"
+                    placeholder="58"
+                  />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">Сохранить замер</button>
+            </form>
+          </section>
+
+          <!-- Блок графика -->
+          <section class="card chart-card">
+            <div class="chart-header">
+              <h2>Динамика параметров</h2>
+              <div class="filter-group">
+                <label for="paramSelect">Акцент:</label>
+                <select id="paramSelect">
+                  <option value="all">Все параметры</option>
+                  <option value="weight">Вес</option>
+                  <option value="arm">Рука</option>
+                  <option value="chest">Грудь</option>
+                  <option value="waist">Талия</option>
+                  <option value="belly">Живот</option>
+                  <option value="hips">Бёдра</option>
+                  <option value="thigh">Ляжка</option>
+                </select>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <div class="chart-container" id="chartContainer">
+                <canvas id="mainChart"></canvas>
+                <div id="chartEmpty" class="chart-empty">
+                  <svg
+                    width="64"
+                    height="64"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  >
+                    <path d="M4 4v16h16" />
+                    <path d="M4 14l4-4 4 4 4-4 4 4" />
+                  </svg>
+                  <p>Нет данных для отображения</p>
+                  <span>Добавьте первый замер, чтобы увидеть график</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Вкладка: Цели -->
+        <div id="tab-goals" class="tab-content">
+          <header class="page-header">
+            <h1>Цели</h1>
+          </header>
+
+          <div class="goals-container">
+            <!-- Форма добавления цели -->
+            <section class="card">
+              <h2>Новая цель</h2>
+              <form id="goalForm" class="goal-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="goalType">Параметр</label>
+                    <select id="goalType" required>
+                      <option value="weight">Вес</option>
+                      <option value="arm">Рука</option>
+                      <option value="chest">Грудь</option>
+                      <option value="waist">Талия</option>
+                      <option value="belly">Живот</option>
+                      <option value="hips">Бёдра</option>
+                      <option value="thigh">Ляжка</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="goalTarget">Целевое значение</label>
+                    <input
+                      type="number"
+                      id="goalTarget"
+                      step="0.1"
+                      min="10"
+                      max="300"
+                      placeholder="65"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="goalDeadline">Дедлайн</label>
+                    <input type="date" id="goalDeadline" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn-primary">Добавить цель</button>
+              </form>
+            </section>
+
+            <!-- Список целей -->
+            <section class="card">
+              <h2>Активные цели</h2>
+              <div id="goalsList" class="goals-list">
+                <!-- цели будут здесь -->
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Вкладка: История -->
+        <div id="tab-history" class="tab-content">
+          <header class="page-header">
+            <h1>История замеров</h1>
+          </header>
+
+          <section class="card history-card">
+            <div class="history-wrapper">
+              <div id="historyCards" class="history-cards">
+                <!-- карточки будут здесь -->
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Модальное окно -->
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modalTitle">Заголовок</h3>
+          <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body" id="modalBody">Текст сообщения</div>
+        <div class="modal-footer">
+          <button class="btn-primary modal-confirm">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
